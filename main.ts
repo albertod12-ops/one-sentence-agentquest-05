@@ -39,8 +39,13 @@ if (text.trim().length === 0 || text.length > 240) {
   throw new Error(`entry.txt would fail the gate: ${text.length} characters`);
 }
 // One sentence only: a second terminal period means a second sentence,
-// which the competition does not accept.
+// which the competition does not accept. "!" and "?" also split a sentence
+// under the sealed scorer, so either one anywhere in the text means the
+// entry is not one sentence either — reject both, not just extra periods.
 if ((SENTENCE.match(/\./g) ?? []).length !== 1) {
+  throw new Error("entry.txt would fail the gate: not exactly one sentence");
+}
+if (SENTENCE.includes("!") || SENTENCE.includes("?")) {
   throw new Error("entry.txt would fail the gate: not exactly one sentence");
 }
 
